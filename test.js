@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict');const {World,emotions}=require('./engine');
+for(const seed of [42,123,2026]){const w=new World(seed);for(let i=0;i<1500;i++){w.step();assert(w.nodes.every(n=>w.occupancy(n.id)<=n.capacity));assert(w.agents.every(a=>a.memory.size<=40&&Object.values(a.state).every(v=>Number.isFinite(v)&&v>=0&&v<=100)));}assert(w.events.length>0);assert(w.agents.some(a=>a.episodes.length>0));}assert.equal(emotions.length,28);console.log('PASS: 3 worlds, 4500 ticks; capacity, emotions, memory, events');
